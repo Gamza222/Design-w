@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | Страница не найдена · Дизайн Сейчас</title>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="theme-color" content="#191c22">
+<meta name="application-name" content="Дизайн Сейчас">
+<meta name="apple-mobile-web-app-title" content="Дизайн Сейчас">
+<meta property="og:site_name" content="Дизайн Сейчас">
+<link rel="stylesheet" href="/typography.css">
+<style>
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/google-sans/google-sans-400-normal-cyrillic.woff2') format('woff2')}@font-face{font-family:'Google Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/google-sans/google-sans-400-normal-latin.woff2') format('woff2')}@font-face{font-family:'Google Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/google-sans/google-sans-600-normal-cyrillic.woff2') format('woff2')}@font-face{font-family:'Google Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/google-sans/google-sans-600-normal-latin.woff2') format('woff2')}
+:root{--dark:#191c22;--surface:#23262d;--border:#3a3f48;--light:#eef0f3;--muted:#a3aab4;--accent:#e7b963;--on-accent:#241a0d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--dark);font-size:clamp(93.75%,calc(87.5% + 0.1vw),106.25%)}
+body{min-height:100vh;display:grid;place-items:center;background:var(--dark);color:var(--light);font-family:var(--site-font-body,'Google Sans',system-ui,sans-serif);text-align:center;padding:1.5rem}
+main{width:100%;max-width:34rem;overflow-wrap:anywhere}
+.brand{display:inline-flex;align-items:center;gap:.75rem;margin:0 auto 2.5rem;color:var(--light);font-size:1.25rem;font-weight:600;letter-spacing:-.035em;text-decoration:none}
+.logo{height:3rem;display:block}
+.code{font-size:clamp(4rem,10vw,6rem);font-weight:600;line-height:1;letter-spacing:0.04em;color:var(--accent)}
+h1{margin-top:1rem;font-family:var(--site-font-headings,'Google Sans',system-ui,sans-serif);font-size:1.75rem;font-weight:600}
+p{margin-top:0.75rem;color:var(--muted);font-size:1rem;line-height:1.6}
+.en{margin-top:0.375rem;font-size:0.875rem}
+.actions{margin-top:2.25rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:0.75rem 1.4rem;border-radius:0.625rem;font-size:1rem;font-weight:600;text-decoration:none;background:var(--accent);color:var(--on-accent);transition:filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--light);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--muted);filter:none}
+a:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/" aria-label="Дизайн Сейчас"><img class="logo" src="/images/logo.png" alt=""><span>Дизайн Сейчас</span></a>
+<div class="code" aria-hidden="true">404</div>
+<h1>Страница не найдена</h1>
+<p>Похоже, такой страницы нет.</p>
+<p class="en" lang="en">Page not found. Looks like this page doesn't exist.</p>
+<div class="actions">
+<a class="btn" href="/">На главную</a>
+<a class="btn ghost" href="/en/" lang="en">Back home</a>
+</div>
+</main>
+</body>
+</html>

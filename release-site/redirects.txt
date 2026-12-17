@@ -1,0 +1,14 @@
+  # Old landing pages now point at sections of the same-language homepage.
+  RewriteRule ^(?:en/|by/)?(services|about)(?:/index\.html|/)?$ - [E=HOME_SECTION:$1]
+  RewriteRule ^(?:en/|by/)?contact(?:/index\.html|/)?$ - [E=HOME_SECTION:contacts]
+  RewriteRule ^(?:en/|by/)?blog(?:/.*)?$ - [E=HOME_SECTION:blog]
+  RewriteRule ^(?:en/|by/)?planirovka-kvartiry(?:/index\.html|/)?$ - [E=HOME_SECTION:service-planning]
+  RewriteRule ^(?:en/|by/)?3d-vizualizaciya-interera(?:/index\.html|/)?$ - [E=HOME_SECTION:service-viz3d]
+  RewriteRule ^(?:en/|by/)?eskiznyj-dizajn-proekt(?:/index\.html|/)?$ - [E=HOME_SECTION:service-full]
+  # Place campaign parameters before the fragment. NE keeps the literal #.
+  RewriteCond %{ENV:HOME_SECTION} !^$
+  RewriteCond %{QUERY_STRING} !^$
+  RewriteRule ^((?:en/|by/)?) https://designseichas.ru/$1?%{QUERY_STRING}#%{ENV:HOME_SECTION} [R=301,L,NE]
+  RewriteCond %{ENV:HOME_SECTION} !^$
+  RewriteRule ^((?:en/|by/)?) https://designseichas.ru/$1#%{ENV:HOME_SECTION} [R=301,L,NE]
+

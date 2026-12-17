@@ -1,0 +1,1 @@
+import{M as e,O as t,s as n,t as r}from"./jsx-runtime-DsGqU1V1.js";import{b as i,f as a,m as o,v as s}from"./config-nlgwZ2eb.js";var c=r(),l=e(function(){let{pathname:e,search:r,hash:l}=t();return(0,c.jsx)(n,{replace:!0,to:`${s(i(e)===`/consent`?a.soglasie:a.requisites,o(e))}${r}${l}`})});export{l as default};

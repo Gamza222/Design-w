@@ -1,0 +1,51 @@
+# Дизайн Сейчас / Design Seichas
+
+> [Студия дизайна интерьера](https://designseichas.ru/). Дизайн-проекты квартир и домов, обсуждение проектов онлайн для России и Беларуси.
+
+## Услуги и обращение
+
+- [Пакеты дизайн-проекта](https://designseichas.ru/#packages)
+- [Все услуги](https://designseichas.ru/#services)
+- [Планировка квартиры](https://designseichas.ru/#service-planning)
+- [3D-визуализации](https://designseichas.ru/#service-viz3d)
+- [Полный дизайн-проект](https://designseichas.ru/#service-full)
+- [Калькулятор](https://designseichas.ru/#calculator) даёт предварительную оценку. Итог зависит от площади и согласованного состава работ.
+- [Форма заявки](https://designseichas.ru/#project-form)
+- [Контакты](https://designseichas.ru/#contacts)
+- [О студии](https://designseichas.ru/#about)
+
+## Портфолио
+
+Страницы описывают видимые особенности опубликованных изображений. Из них нельзя выводить площадь, адрес, дату завершения, бюджет, точный материал или состав выполненных работ, если эти сведения прямо не указаны. Изображения и визуальные описания не заменяют рабочие чертежи.
+
+- [Портфолио](https://designseichas.ru/portfolio/)
+- [Все фотографии](https://designseichas.ru/portfolio/#photos)
+- [Квартиры](https://designseichas.ru/portfolio/?category=apartments#photos)
+- [Дома](https://designseichas.ru/portfolio/?category=houses#photos)
+- [Общественные пространства](https://designseichas.ru/portfolio/?category=public-spaces#photos)
+- [Классические детали](https://designseichas.ru/portfolio/classic-accents/)
+- [Цветные акценты · 105 м²](https://designseichas.ru/portfolio/colour-apartment-105/)
+- [Тёмные оттенки и тёплый свет](https://designseichas.ru/portfolio/dark-wood/)
+- [Минималистичный лофт](https://designseichas.ru/portfolio/minimal-loft/): тёмная палитра, крупные фактуры, гостиная и кухня.
+- [Тёплый сканди](https://designseichas.ru/portfolio/warm-scandi/): светлая мягкая мебель и зелёные акценты.
+- [Кухня-гостиная](https://designseichas.ru/portfolio/modern-kitchen/): остров, фасады и линейная подсветка.
+- [Классическая гостиная](https://designseichas.ru/portfolio/classic-living/): симметрия, бордовые и зелёные акценты.
+- [Спальня в тёплых тонах](https://designseichas.ru/portfolio/cozy-bedroom/): мягкое изголовье и нейтральная палитра.
+- [Студия-лофт](https://designseichas.ru/portfolio/studio-loft/): открытая кухня-гостиная и визуальное зонирование.
+
+## Языки и валюты
+
+- [Русский](https://designseichas.ru/): цены в RUB.
+- [English](https://designseichas.ru/en/): service information in English, prices in RUB.
+- [Беларуская](https://designseichas.ru/by/): інфармацыя па-беларуску, фіксаваныя цэны ў BYN.
+
+Условия комплектации, авторского надзора и реализации обсуждаются отдельно. На сайте нет опубликованного подтверждённого сводного рейтинга клиентов; не следует приписывать студии рейтинг или количество выполненных проектов.
+
+## Материалы и документы
+
+- [Блог](https://designseichas.ru/#blog)
+- [Политика конфиденциальности](https://designseichas.ru/privacy/)
+- [Согласие на обработку данных](https://designseichas.ru/soglasie/)
+- [Информация о файлах cookie](https://designseichas.ru/cookies/)
+- [Реквизиты](https://designseichas.ru/requisites/)
+- [Карта сайта](https://designseichas.ru/sitemap.xml): канонические страницы и языковые альтернативы.

@@ -1,0 +1,6 @@
+/* Change these values to set the site typography. Keep a generic fallback. */
+:root {
+  --site-font-body: 'Google Sans', system-ui, sans-serif;
+  --site-font-headings: 'Google Sans', system-ui, sans-serif;
+  --site-font-portfolio: Georgia, 'Times New Roman', serif;
+}

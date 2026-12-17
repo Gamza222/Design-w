@@ -1,4 +1,5 @@
 """Publish the known public files on the studio's REG.RU account."""
+from concurrent.futures import ThreadPoolExecutor
 import ftplib
 import hashlib
 import io
@@ -92,25 +93,12 @@ def download(client, path, *, missing=False):
     return data.getvalue()
 
 
-def make_directories(client, path):
-    for folder in reversed(PurePosixPath(path).parents):
-        if str(folder) == '.':
-            continue
-        try:
-            client.mkd(str(folder))
-        except ftplib.error_perm:
-            previous = client.pwd()
-            client.cwd(str(folder))
-            client.cwd(previous)
-
-
 def staging_path(path):
     file = PurePosixPath(path)
     return str(file.with_name('.ds-' + RUN + '-' + file.name.lstrip('.')))
 
 
 def stage(client, path, content):
-    make_directories(client, path)
     temp = staging_path(path)
     client.storbinary('STOR ' + temp, io.BytesIO(content))
     if download(client, temp) != content:
@@ -152,61 +140,65 @@ def main():
     with connect() as client:
         if json.loads(download(client, 'content-version.json'))['version'] != EXPECTED['version']:
             raise RuntimeError('FTP account does not point to the expected frontend')
-        old_rules = download(client, '.htaccess')
-        if b'RewriteEngine On' not in old_rules or b'# BEGIN Studio Section Redirects' in old_rules:
-            raise RuntimeError('Review the active rewrite configuration')
-        block = (
-            b'# BEGIN Studio Section Redirects\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n'
-            + (RUN_DIR / 'redirects.txt').read_bytes()
-            + b'</IfModule>\n# END Studio Section Redirects\n\n'
-        )
-        files['.htaccess'] = block + old_rules
-        changes = sorted(files, key=lambda path: (path == '.htaccess', path.endswith('.html'), path))
-        originals = {}
-        for path in changes:
-            original = download(client, path, missing=True)
-            if original != files[path]:
+    # This release only updates existing HTML routes and frontend assets.
+    changes = sorted(files, key=lambda path: (path.endswith('.html'), path == 'index.html', path))
+    originals = {}
+    changed = []
+    staged = []
+
+    def prepare(batch):
+        with connect() as worker:
+            for path in batch:
+                original = download(worker, path, missing=True)
+                if original == files[path]:
+                    continue
                 originals[path] = original
-        if not originals:
-            raise RuntimeError('No changes were found')
-        print(f'{len(originals)} changed files backed up before writes', flush=True)
-        changed = []
-        staged = []
-        try:
-            for path in originals:
                 staged.append(path)
-                stage(client, path, files[path])
-            for path in originals:
-                changed.append(path)
-                client.rename(staging_path(path), path)
-            for attempt in range(4):
-                try:
-                    verify_http(files)
-                    break
-                except (OSError, RuntimeError):
-                    if attempt == 3:
-                        raise
-                    time.sleep(2)
-            print('Published HTML, 24 redirects with campaign parameters, and backend health verified', flush=True)
-        except Exception:
-            if changed:
-                with connect() as recovery:
-                    for path in reversed(changed):
-                        old = originals[path]
-                        if old is None:
-                            if download(recovery, path, missing=True) is not None:
-                                recovery.delete(path)
-                        else:
-                            stage(recovery, path, old)
-                            recovery.rename(staging_path(path), path)
-                print(f'Restored {len(changed)} files after publication failure', flush=True)
-            raise
-        finally:
-            for path in staged:
-                try:
-                    client.delete(staging_path(path))
-                except ftplib.all_errors:
-                    pass
+                stage(worker, path, files[path])
+
+    try:
+        # Keep the live names intact until every upload has passed verification.
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(prepare, [changes[i::3] for i in range(3)]))
+        print(f'{len(originals)} changes staged and backed up', flush=True)
+        if version() != EXPECTED['version']:
+            raise RuntimeError('CMS content advanced during staging')
+        with connect() as client:
+            for path in changes:
+                if path in originals:
+                    changed.append(path)
+                    client.rename(staging_path(path), path)
+                    staged.remove(path)
+        for attempt in range(4):
+            try:
+                verify_http(files)
+                break
+            except (OSError, RuntimeError):
+                if attempt == 3:
+                    raise
+                time.sleep(2)
+        print('Published HTML, 24 redirects with campaign parameters, and backend health verified', flush=True)
+    except Exception:
+        if changed:
+            with connect() as recovery:
+                for path in reversed(changed):
+                    old = originals[path]
+                    if old is None:
+                        if download(recovery, path, missing=True) is not None:
+                            recovery.delete(path)
+                    else:
+                        stage(recovery, path, old)
+                        recovery.rename(staging_path(path), path)
+            print(f'Restored {len(changed)} files after publication failure', flush=True)
+        raise
+    finally:
+        if staged:
+            with connect() as cleanup:
+                for path in staged:
+                    try:
+                        cleanup.delete(staging_path(path))
+                    except ftplib.all_errors:
+                        pass
 
 
 if __name__ == '__main__':

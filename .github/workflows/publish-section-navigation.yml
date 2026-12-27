@@ -1,8 +1,10 @@
-name: Publish section navigation
+name: Publish reviewed site
 on:
   push:
     branches:
-      - release/section-navigation-20261217
+      - main
+    paths:
+      - release-site/expected.json
 permissions:
   contents: read
 concurrency:

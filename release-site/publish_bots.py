@@ -1,4 +1,5 @@
 """Install only the managed block, preserving live CMS and redirect rules."""
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -21,10 +22,17 @@ def check(path, expected, agent='Mozilla/5.0', post=False, **headers):
     request = Request(SITE + path + '?botcheck=' + RUN, headers={
         'User-Agent': agent, 'Content-Type': 'application/json', **headers
     }, data=b'{}' if post else None)
-    try:
-        response = urlopen(request, timeout=15)
-    except HTTPError as error:
-        response = error
+    for attempt in range(3):
+        try:
+            response = urlopen(request, timeout=15)
+            break
+        except HTTPError as error:
+            response = error
+            break
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2)
     with response:
         print(path, agent, response.status, flush=True)
         if response.status != expected:
@@ -37,7 +45,7 @@ def verify():
     check('/by/', 200, 'YandexBot/3.0')
     check('/en/', 200, 'TelegramBot')
     check('/', 403, 'Scrapy/2.0')
-    check('/portfolio/', 403, 'AhrefsBot/7.0')
+    check('/portfolio/', 403, 'HTTrack/3.0')
     check('/api/lead.php', 403, post=True)
     check('/api/lead.php', 403, post=True, Origin=SITE, **{'Sec-Fetch-Site': 'cross-site'})
     check('/api/lead.php', 422, post=True, Origin=SITE, **{'Sec-Fetch-Site': 'same-origin'})

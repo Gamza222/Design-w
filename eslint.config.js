@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'build',
+      'release-site/files',
       '.react-router',
       'node_modules',
       'coverage',
